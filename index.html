@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đề xuất Thành lập Chương trình FIRST Robotics Competition (FRC)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Harmony Neutrals -->
+    <!-- Application Structure Plan: Ứng dụng được thiết kế dưới dạng một trang duy nhất, có cấu trúc theo từng phần logic tương tự một bài thuyết trình chuyên nghiệp. Cấu trúc này giúp người xem (hội đồng) dễ dàng theo dõi câu chuyện từ tổng quan đến chi tiết, từ "FRC là gì?" đến "Tại sao chúng ta nên thực hiện?". Thanh điều hướng cố định cho phép truy cập nhanh đến các phần quan trọng. Việc sử dụng các biểu đồ tương tác và lộ trình theo giai đoạn giúp trực quan hóa dữ liệu phức tạp (kỹ năng, ngân sách, kế hoạch) và tăng tính tương tác, thay vì chỉ trình bày văn bản tĩnh. Mục tiêu là tạo ra một trải nghiệm thuyết phục, chuyên nghiệp và dễ hiểu. -->
+    <!-- Visualization & Content Choices: 1. Kỹ năng Phát triển (Radar Chart): Mục tiêu là so sánh đa chiều các nhóm kỹ năng mà FRC mang lại. Radar chart là lựa chọn tối ưu để thể hiện sự phát triển cân bằng và toàn diện trên nhiều lĩnh vực (kỹ thuật, mềm, kinh doanh). Tương tác qua tooltip cung cấp thông tin chi tiết. Sử dụng Chart.js (Canvas). 2. Lộ trình Triển khai (Interactive Tabs): Mục tiêu là trình bày kế hoạch dài hạn một cách rõ ràng, theo từng giai đoạn. Cấu trúc tab HTML/CSS/JS cho phép người xem tập trung vào từng năm một, tránh quá tải thông tin. 3. Phân bổ Ngân sách (Doughnut Chart): Mục tiêu là trình bày cơ cấu chi phí một cách trực quan. Doughnut chart hiệu quả trong việc thể hiện tỷ trọng của từng hạng mục trong tổng ngân sách. Tương tác qua tooltip giúp xem chi tiết số tiền. Sử dụng Chart.js (Canvas). Các lựa chọn này đều không dùng SVG, tập trung vào việc làm cho dữ liệu trở nên dễ hiểu và hấp dẫn. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #F8F7F4;
+            color: #4A4A4A;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .nav-link {
+            transition: color 0.3s, border-bottom-color 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link.active, .nav-link:hover {
+            color: #DD6B20;
+            border-bottom-color: #DD6B20;
+        }
+        .tab-btn.active {
+            background-color: #DD6B20;
+            color: #FFFFFF;
+        }
+        .tab-btn {
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="smooth-scroll">
+
+    <header class="bg-white/80 backdrop-blur-lg shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <div class="text-xl font-bold text-gray-800">
+                <span class="text-[#DD6B20]">FRC</span> Proposal
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#gioi-thieu" class="nav-link font-medium pb-1">Giới thiệu</a>
+                <a href="#tai-sao" class="nav-link font-medium pb-1">Tại sao FRC?</a>
+                <a href="#lo-trinh" class="nav-link font-medium pb-1">Lộ trình</a>
+                <a href="#ngan-sach" class="nav-link font-medium pb-1">Ngân sách</a>
+                <a href="#ket-luan" class="nav-link font-medium pb-1">Kết luận</a>
+            </div>
+            <div class="md:hidden">
+                <select id="mobile-nav" class="bg-gray-200 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-orange-500 focus:border-orange-500 block w-full p-2.5">
+                    <option value="#gioi-thieu">Giới thiệu</option>
+                    <option value="#tai-sao">Tại sao FRC?</option>
+                    <option value="#lo-trinh">Lộ trình</option>
+                    <option value="#ngan-sach">Ngân sách</option>
+                    <option value="#ket-luan">Kết luận</option>
+                </select>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="trang-chu" class="bg-white">
+            <div class="container mx-auto px-6 py-20 md:py-32 text-center">
+                <h1 class="text-4xl md:text-6xl font-bold text-gray-800 leading-tight">Đề xuất Chương trình<br><span class="text-[#DD6B20]">FIRST® Robotics Competition (FRC)</span></h1>
+                <p class="mt-6 text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">Kiến tạo thế hệ trẻ tài năng trong lĩnh vực STEM, sẵn sàng cho những thử thách của tương lai thông qua sân chơi robot đỉnh cao.</p>
+                <a href="#gioi-thieu" class="mt-8 inline-block bg-[#DD6B20] text-white font-bold py-3 px-8 rounded-lg shadow-lg hover:bg-orange-700 transition duration-300">Khám phá Ngay</a>
+            </div>
+        </section>
+
+        <section id="gioi-thieu" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">FRC là gì? "Môn thể thao cho Trí tuệ"</h2>
+                    <p class="mt-4 text-gray-600 max-w-2xl mx-auto">FIRST Robotics Competition (FRC) là cuộc thi robot quốc tế dành cho học sinh trung học, nơi các đội phải gây quỹ, xây dựng thương hiệu và chế tạo robot nặng tới 56kg để thi đấu trong một trò chơi đối kháng phức tạp.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8 text-center">
+                    <div class="bg-white p-8 rounded-xl shadow-md border border-gray-100">
+                        <div class="text-4xl text-[#DD6B20] mb-4">💡</div>
+                        <h3 class="text-xl font-bold mb-2">Sứ mệnh</h3>
+                        <p class="text-gray-600">Truyền cảm hứng cho những người trẻ tuổi trở thành những nhà lãnh đạo và nhà đổi mới trong lĩnh vực khoa học và công nghệ.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-md border border-gray-100">
+                        <div class="text-4xl text-[#DD6B20] mb-4">🏆</div>
+                        <h3 class="text-xl font-bold mb-2">Hơn cả Robot</h3>
+                        <p class="text-gray-600">FRC không chỉ là kỹ thuật, mà còn là về kỹ năng làm việc nhóm, giải quyết vấn đề, quản lý dự án và kinh doanh.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-xl shadow-md border border-gray-100">
+                        <div class="text-4xl text-[#DD6B20] mb-4">🤝</div>
+                        <h3 class="text-xl font-bold mb-2">Giá trị cốt lõi</h3>
+                        <p class="text-gray-600">Thúc đẩy tinh thần "Gracious Professionalism®" (Chuyên nghiệp và Hào hiệp) và "Coopertition®" (Cạnh tranh và Hợp tác).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tai-sao" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Tại sao nên triển khai FRC tại trường?</h2>
+                    <p class="mt-4 text-gray-600 max-w-3xl mx-auto">Đây không chỉ là một câu lạc bộ, mà là một khoản đầu tư chiến lược vào tương lai của học sinh và uy tín của nhà trường, mang lại lợi ích toàn diện và lâu dài.</p>
+                </div>
+                <div class="flex flex-col md:flex-row items-center gap-8 md:gap-12">
+                    <div class="w-full md:w-1/2">
+                        <h3 class="text-2xl font-bold mb-4 text-gray-800">Phát triển Kỹ năng Toàn diện</h3>
+                        <p class="text-gray-600 mb-6">Học sinh tham gia FRC được rèn luyện một bộ kỹ năng đa dạng, từ kỹ thuật chuyên sâu đến các kỹ năng mềm thiết yếu, chuẩn bị hành trang vững chắc cho đại học và sự nghiệp sau này.</p>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start"><span class="text-[#DD6B20] font-bold mr-2">✓</span> <strong>Kỹ thuật & STEM:</strong> Cơ khí, điện, lập trình, thiết kế 3D.</li>
+                            <li class="flex items-start"><span class="text-[#DD6B20] font-bold mr-2">✓</span> <strong>Giải quyết Vấn đề:</strong> Tư duy phản biện, sáng tạo dưới áp lực thời gian.</li>
+                            <li class="flex items-start"><span class="text-[#DD6B20] font-bold mr-2">✓</span> <strong>Kinh doanh & Marketing:</strong> Gây quỹ, xây dựng thương hiệu, thuyết trình.</li>
+                            <li class="flex items-start"><span class="text-[#DD6B20] font-bold mr-2">✓</span> <strong>Lãnh đạo & Hợp tác:</strong> Quản lý dự án, làm việc nhóm, giao tiếp hiệu quả.</li>
+                        </ul>
+                    </div>
+                    <div class="w-full md:w-1/2">
+                        <div class="chart-container">
+                            <canvas id="skillsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="lo-trinh" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Đề xuất Lộ trình Triển khai</h2>
+                    <p class="mt-4 text-gray-600 max-w-2xl mx-auto">Chúng tôi đề xuất một kế hoạch phát triển theo từng giai đoạn trong 3 năm để xây dựng một đội FRC vững mạnh và bền vững.</p>
+                </div>
+                <div class="flex justify-center mb-8">
+                    <div class="flex space-x-2 md:space-x-4 bg-gray-200 p-2 rounded-lg">
+                        <button id="btn-year1" class="tab-btn px-4 py-2 md:px-6 md:py-2 text-sm md:text-base font-semibold rounded-md active">Năm 1: Nền tảng</button>
+                        <button id="btn-year2" class="tab-btn px-4 py-2 md:px-6 md:py-2 text-sm md:text-base font-semibold rounded-md">Năm 2: Tăng trưởng</button>
+                        <button id="btn-year3" class="tab-btn px-4 py-2 md:px-6 md:py-2 text-sm md:text-base font-semibold rounded-md">Năm 3: Bền vững</button>
+                    </div>
+                </div>
+
+                <div id="roadmap-content" class="bg-white p-8 rounded-xl shadow-lg border border-gray-100 max-w-4xl mx-auto transition-all duration-500">
+                </div>
+            </div>
+        </section>
+
+        <section id="ngan-sach" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Dự kiến Ngân sách Năm đầu tiên</h2>
+                    <p class="mt-4 text-gray-600 max-w-2xl mx-auto">Chi phí được ước tính cho một đội mới, bao gồm các hạng mục chính để đảm bảo hoạt động hiệu quả. Ngân sách có thể được tối ưu hóa thông qua tài trợ và hỗ trợ từ cộng đồng.</p>
+                </div>
+                <div class="flex flex-col md:flex-row items-center gap-8 md:gap-12">
+                     <div class="w-full md:w-1/2">
+                        <div class="chart-container" style="max-width: 400px;">
+                            <canvas id="budgetChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2">
+                        <h3 class="text-2xl font-bold mb-4 text-gray-800">Phân bổ chi tiết</h3>
+                        <p class="text-gray-600 mb-6">Tổng ngân sách dự kiến cho năm đầu tiên là khoảng <strong class="text-[#DD6B20]">450.000.000 VNĐ</strong>. Con số này là mục tiêu gây quỹ từ các nhà tài trợ, phụ huynh và nhà trường.</p>
+                        <div id="budget-details" class="space-y-2 text-gray-700">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="ket-luan" class="py-20">
+             <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800">Tầm nhìn & Kêu gọi Hành động</h2>
+                <p class="mt-4 text-gray-600 max-w-3xl mx-auto">Việc thành lập đội FRC không chỉ nâng cao chất lượng giáo dục STEM mà còn khẳng định vị thế tiên phong của nhà trường. Đây là cơ hội để chúng ta cùng nhau tạo ra một môi trường học tập năng động, sáng tạo và truyền cảm hứng cho thế hệ tương lai.</p>
+                <div class="mt-10">
+                    <h3 class="text-2xl font-semibold text-gray-800">Các bước tiếp theo</h3>
+                    <div class="mt-6 flex flex-col md:flex-row justify-center items-center gap-6 max-w-3xl mx-auto">
+                        <div class="bg-white p-6 rounded-lg shadow-md flex-1">
+                            <div class="text-2xl font-bold text-[#DD6B20]">1</div>
+                            <p class="mt-2 font-semibold">Thành lập Ban điều hành dự án.</p>
+                        </div>
+                         <div class="text-xl font-bold text-gray-300 hidden md:block">→</div>
+                        <div class="bg-white p-6 rounded-lg shadow-md flex-1">
+                            <div class="text-2xl font-bold text-[#DD6B20]">2</div>
+                            <p class="mt-2 font-semibold">Phê duyệt chủ trương và kế hoạch ngân sách.</p>
+                        </div>
+                         <div class="text-xl font-bold text-gray-300 hidden md:block">→</div>
+                        <div class="bg-white p-6 rounded-lg shadow-md flex-1">
+                            <div class="text-2xl font-bold text-[#DD6B20]">3</div>
+                            <p class="mt-2 font-semibold">Triển khai kế hoạch tuyển thành viên và tìm kiếm cố vấn.</p>
+                        </div>
+                    </div>
+                </div>
+                <a href="#trang-chu" class="mt-12 inline-block bg-[#DD6B20] text-white font-bold py-3 px-8 rounded-lg shadow-lg hover:bg-orange-700 transition duration-300">Quay về Đầu trang</a>
+             </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-6">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 | Đề xuất Chương trình FRC. Được tạo ra để truyền cảm hứng.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const skillsChartCtx = document.getElementById('skillsChart').getContext('2d');
+            const budgetChartCtx = document.getElementById('budgetChart').getContext('2d');
+
+            const skillsData = {
+                labels: ['Lập trình', 'Cơ khí', 'Thiết kế 3D', 'Làm việc nhóm', 'Quản lý Dự án', 'Giao tiếp', 'Tư duy Phản biện'],
+                datasets: [{
+                    label: 'Mức độ Phát triển Kỹ năng',
+                    data: [85, 80, 75, 95, 90, 88, 92],
+                    backgroundColor: 'rgba(221, 107, 32, 0.2)',
+                    borderColor: 'rgba(221, 107, 32, 1)',
+                    borderWidth: 2,
+                    pointBackgroundColor: 'rgba(221, 107, 32, 1)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgba(221, 107, 32, 1)'
+                }]
+            };
+
+            new Chart(skillsChartCtx, {
+                type: 'radar',
+                data: skillsData,
+                options: {
+                    maintainAspectRatio: false,
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + context.formattedValue + '%';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        r: {
+                            angleLines: {
+                                color: 'rgba(0, 0, 0, 0.1)'
+                            },
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.1)'
+                            },
+                            pointLabels: {
+                                font: {
+                                    size: 12,
+                                    family: "'Be Vietnam Pro', sans-serif"
+                                },
+                                color: '#4A4A4A'
+                            },
+                            ticks: {
+                                backdropColor: 'transparent',
+                                stepSize: 20
+                            },
+                            suggestedMin: 0,
+                            suggestedMax: 100
+                        }
+                    }
+                }
+            });
+
+            const budgetData = {
+                labels: [
+                    'Phí đăng ký & Kit cơ bản', 
+                    'Linh kiện Robot bổ sung', 
+                    'Di chuyển & Thi đấu', 
+                    'Dụng cụ & Thiết bị', 
+                    'Xây dựng thương hiệu', 
+                    'Chi phí vận hành khác'
+                ],
+                datasets: [{
+                    data: [165000000, 112500000, 90000000, 45000000, 11250000, 26250000],
+                    backgroundColor: ['#d946ef', '#f97316', '#10b981', '#3b82f6', '#facc15', '#6b7280'],
+                    borderColor: '#FFFFFF',
+                    borderWidth: 3,
+                    hoverOffset: 4
+                }]
+            };
+
+            new Chart(budgetChartCtx, {
+                type: 'doughnut',
+                data: budgetData,
+                options: {
+                    maintainAspectRatio: false,
+                    responsive: true,
+                    cutout: '60%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: {
+                                    size: 12,
+                                    family: "'Be Vietnam Pro', sans-serif"
+                                },
+                                padding: 15
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(context.parsed);
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            const budgetDetailsContainer = document.getElementById('budget-details');
+            budgetData.labels.forEach((label, index) => {
+                const value = budgetData.datasets[0].data[index];
+                const color = budgetData.datasets[0].backgroundColor[index];
+                const percentage = ((value / 450000000) * 100).toFixed(1);
+                
+                const detailEl = document.createElement('div');
+                detailEl.className = 'flex items-center justify-between p-2 bg-gray-50 rounded';
+                detailEl.innerHTML = `
+                    <div class="flex items-center">
+                        <div class="w-3 h-3 rounded-full mr-3" style="background-color: ${color};"></div>
+                        <span>${label}</span>
+                    </div>
+                    <div class="font-semibold text-gray-800">${new Intl.NumberFormat('vi-VN').format(value)} <span class="text-sm text-gray-500">(${percentage}%)</span></div>
+                `;
+                budgetDetailsContainer.appendChild(detailEl);
+            });
+
+
+            const roadmapData = {
+                year1: {
+                    title: "Năm 1: Xây dựng Nền tảng",
+                    content: `
+                        <h4 class="text-xl font-bold mb-4 text-[#DD6B20]">Mục tiêu chính: Học hỏi và trải nghiệm</h4>
+                        <ul class="space-y-3 list-disc pl-5 text-gray-700">
+                            <li><strong>Thành lập đội:</strong> Tuyển 10-15 học sinh nòng cốt và 2-3 giáo viên/cố vấn.</li>
+                            <li><strong>Gây quỹ:</strong> Đạt mục tiêu gây quỹ tối thiểu để trang trải chi phí đăng ký và di chuyển.</li>
+                            <li><strong>Xây dựng Robot:</strong> Tập trung vào việc lắp ráp và vận hành robot từ bộ Kit of Parts cơ bản.</li>
+                            <li><strong>Thi đấu:</strong> Tham gia 1 giải đấu khu vực để học hỏi, cọ xát và xây dựng tinh thần đồng đội.</li>
+                            <li><strong>Kết quả mong đợi:</strong> Đội vận hành ổn định, học sinh nắm được kiến thức cơ bản về robot và FRC.</li>
+                        </ul>`
+                },
+                year2: {
+                    title: "Năm 2: Tăng trưởng và Mở rộng",
+                    content: `
+                        <h4 class="text-xl font-bold mb-4 text-[#DD6B20]">Mục tiêu chính: Nâng cao năng lực cạnh tranh</h4>
+                        <ul class="space-y-3 list-disc pl-5 text-gray-700">
+                            <li><strong>Mở rộng đội:</strong> Tuyển thêm thành viên, nâng tổng số lên 20-25 học sinh, phân chia các ban chuyên môn (cơ khí, lập trình, kinh doanh).</li>
+                            <li><strong>Nâng cao kỹ thuật:</strong> Nghiên cứu và áp dụng các thiết kế robot phức tạp hơn, không chỉ dựa vào kit cơ bản.</li>
+                            <li><strong>Tăng cường gây quỹ:</strong> Xây dựng mối quan hệ với các nhà tài trợ lớn hơn, tổ chức sự kiện gây quỹ.</li>
+                            <li><strong>Thi đấu:</strong> Đặt mục tiêu lọt vào vòng loại trực tiếp (playoffs) tại giải khu vực.</li>
+                            <li><strong>Kết quả mong đợi:</strong> Robot có tính cạnh tranh cao hơn, đội hoạt động chuyên nghiệp, có thương hiệu riêng.</li>
+                        </ul>`
+                },
+                year3: {
+                    title: "Năm 3: Hướng đến Bền vững",
+                    content: `
+                        <h4 class="text-xl font-bold mb-4 text-[#DD6B20]">Mục tiêu chính: Trở thành đội mạnh và truyền cảm hứng</h4>
+                        <ul class="space-y-3 list-disc pl-5 text-gray-700">
+                            <li><strong>Phát triển lãnh đạo kế cận:</strong> Học sinh khóa trên đào tạo và chuyển giao kinh nghiệm cho các thành viên mới.</li>
+                            <li><strong>Tối ưu hóa quy trình:</strong> Chuẩn hóa các quy trình làm việc, thiết kế, và quản lý dự án.</li>
+                            <li><strong>Lan tỏa cộng đồng:</strong> Tổ chức các workshop về STEM, hướng dẫn các đội thi cấp dưới (FLL, FTC).</li>
+                            <li><strong>Thi đấu:</strong> Phấn đấu giành các giải thưởng kỹ thuật hoặc giải thưởng truyền cảm hứng, hướng tới mục tiêu tham dự giải Vô địch Thế giới.</li>
+                            <li><strong>Kết quả mong đợi:</strong> Chương trình FRC trở thành một phần bản sắc của nhà trường, có khả năng tự duy trì và tạo ra tác động tích cực.</li>
+                        </ul>`
+                }
+            };
+
+            const roadmapContent = document.getElementById('roadmap-content');
+            const btnY1 = document.getElementById('btn-year1');
+            const btnY2 = document.getElementById('btn-year2');
+            const btnY3 = document.getElementById('btn-year3');
+            const tabButtons = [btnY1, btnY2, btnY3];
+
+            function updateRoadmap(year) {
+                roadmapContent.innerHTML = roadmapData[year].content;
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                document.getElementById(`btn-${year}`).classList.add('active');
+            }
+
+            btnY1.addEventListener('click', () => updateRoadmap('year1'));
+            btnY2.addEventListener('click', () => updateRoadmap('year2'));
+            btnY3.addEventListener('click', () => updateRoadmap('year3'));
+
+            updateRoadmap('year1');
+            
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('main section');
+            const mobileNav = document.getElementById('mobile-nav');
+
+            function changeNav() {
+                let index = sections.length;
+                while(--index && window.scrollY + 50 < sections[index].offsetTop) {}
+                navLinks.forEach((link) => link.classList.remove('active'));
+                if (index > -1 && navLinks[index]) {
+                   navLinks[index].classList.add('active');
+                }
+            }
+
+            window.addEventListener('scroll', changeNav);
+            changeNav();
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    document.querySelector(link.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            mobileNav.addEventListener('change', (e) => {
+                const targetId = e.target.value;
+                document.querySelector(targetId).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
